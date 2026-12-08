@@ -44,15 +44,21 @@ const vertical = !args.horizontal;
 const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'clip';
 
 const manifest = [];
+// vertical = Shorts-ready 720x1280 with blur-pad (full 16:9 content visible,
+// blurred fill above/below) instead of a center crop that slices wide scenes.
+const VF_V =
+  'split=2[bg][fg];' +
+  '[bg]scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,gblur=sigma=30[bg2];' +
+  '[fg]scale=720:-2[fg2];' +
+  '[bg2][fg2]overlay=(W-w)/2:(H-h)/2';
 for (let n = 0; n < clips.length; n++) {
   const c = clips[n];
   const from = +c.from, to = +c.to;
   if (!(to > from)) { console.error(`clip ${n}: bad range ${from}-${to}`); process.exit(2); }
   const file = join(outDir, `clip${String(n + 1).padStart(2, '0')}-${slug(c.title || 'clip')}.mp4`);
-  const vf = vertical ? 'crop=trunc(ih*0.5625/2)*2:ih,scale=720:1280' : null;
   const cmd = [
     '-y', '-ss', String(from), '-to', String(to), '-i', video,
-    ...(vf ? ['-vf', vf] : []),
+    ...(vertical ? ['-filter_complex', VF_V] : []),
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '20',
     '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
     file,
