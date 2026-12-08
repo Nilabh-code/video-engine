@@ -1,0 +1,10 @@
+{
+  "title": "smoke",
+  "fps": 12,
+  "width": 960,
+  "height": 540,
+  "bg": "#07070d",
+  "scenes": [
+    { "module": "test", "duration": 4 }
+  ]
+}
