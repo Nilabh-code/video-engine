@@ -1,0 +1,28 @@
+{
+  "title": "oxagentworld-launch",
+  "fps": 24,
+  "width": 1920,
+  "height": 1080,
+  "bg": "#07070d",
+  "scenes": [
+    { "module": "intro", "duration": 30 },
+    { "module": "why", "duration": 45 },
+    { "module": "pipeline", "duration": 75 },
+    { "module": "agrobot", "duration": 75 },
+    { "module": "dailyloop", "duration": 60 },
+    { "module": "roadmap", "duration": 45 },
+    { "module": "outro", "duration": 30 }
+  ],
+  "clips": [
+    { "from": 0, "to": 30, "title": "day one of OxAgentworld" },
+    { "from": 30, "to": 75, "title": "the plan in 4 numbers" },
+    { "from": 75, "to": 112, "title": "the engine part 1" },
+    { "from": 112, "to": 150, "title": "the engine part 2" },
+    { "from": 150, "to": 187, "title": "the agrobot head part 1" },
+    { "from": 187, "to": 225, "title": "the agrobot head part 2" },
+    { "from": 225, "to": 255, "title": "3 clips a day part 1" },
+    { "from": 255, "to": 285, "title": "3 clips a day part 2" },
+    { "from": 285, "to": 330, "title": "roadmap" },
+    { "from": 330, "to": 360, "title": "follow the build" }
+  ]
+}
